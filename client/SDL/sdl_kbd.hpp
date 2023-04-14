@@ -23,7 +23,7 @@
 #include <freerdp/freerdp.h>
 #include <SDL.h>
 
-#include "sdl_freerdp.hpp"
+#include "sdl_types.hpp"
 
 BOOL sdl_sync_kbd_state(rdpContext* context);
 BOOL sdl_keyboard_focus_in(rdpContext* context);
