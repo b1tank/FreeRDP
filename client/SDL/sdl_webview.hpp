@@ -26,8 +26,9 @@ extern "C"
 {
 #endif
 
-	BOOL sdl_webview_get_aad_auth_code(freerdp* instance, const char* hostname, char** code,
-	                                   const char** client_id, const char** redirect_uri);
+	BOOL sdl_webview_get_avd_access_token(freerdp* instance, char** token);
+	BOOL sdl_webview_get_rdsaad_access_token(freerdp* instance, const char* scope,
+	                                         const char* req_cnf, char** token);
 
 #ifdef __cplusplus
 }
