@@ -23,26 +23,17 @@
 #include <vector>
 
 #include <SDL3/SDL.h>
-#include "sdl_widget.hpp"
+#include "sdl_selectable_widget.hpp"
 
-class SdlSelectWidget : public SdlWidget
+class SdlSelectWidget : public SdlSelectableWidget
 {
   public:
-	SdlSelectWidget(std::shared_ptr<SDL_Renderer>& renderer, std::string label,
+	SdlSelectWidget(std::shared_ptr<SDL_Renderer>& renderer, const std::string& label,
 	                const SDL_FRect& rect);
 	SdlSelectWidget(SdlSelectWidget&& other) noexcept;
 	SdlSelectWidget(const SdlSelectWidget& other) = delete;
-	~SdlSelectWidget() override = default;
+	~SdlSelectWidget() override;
 
 	SdlSelectWidget& operator=(const SdlSelectWidget& other) = delete;
 	SdlSelectWidget& operator=(SdlSelectWidget&& other) = delete;
-
-	virtual bool set_mouseover(std::shared_ptr<SDL_Renderer>& renderer, bool mouseOver);
-	virtual bool set_highlight(std::shared_ptr<SDL_Renderer>& renderer, bool highlight);
-	virtual bool update_text(std::shared_ptr<SDL_Renderer>& renderer) const;
-
-  private:
-	std::string _text;
-	bool _mouseover;
-	bool _highlight;
 };
