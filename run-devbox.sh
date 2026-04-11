@@ -27,16 +27,12 @@ RDPFILE="${RDPFILE:-${RDPFILE_DEFAULT}}"
 
 export LD_LIBRARY_PATH="/usr/local/lib:${INSTALLDIR}/lib:${LD_LIBRARY_PATH}"
 
-# Build size argument
-if [ "$FULLSCREEN" -eq 1 ]; then
-    SIZE_ARG="/f"
+# Build size argument (default: fullscreen, toggle with Ctrl+Alt+Enter)
+if [ "$FULLSCREEN" -eq 0 ]; then
+    SIZE_ARG="/size:100%"
 else
-    # Use physical screen resolution — SDL3 on Wayland handles HiDPI scaling itself
-    SCREEN_RES=$(xrandr 2>/dev/null | grep '\*' | head -1 | awk '{print $1}')
-    if [ -z "$SCREEN_RES" ]; then
-        SCREEN_RES=$(xdpyinfo 2>/dev/null | grep dimensions | awk '{print $2}' | head -1)
-    fi
-    SIZE_ARG="/size:${SCREEN_RES:-100%}"
+    SIZE_ARG="/f"
+fi
 fi
 
 # Pick the best available client: sdl3 > sdl2 > xfreerdp > wlfreerdp
