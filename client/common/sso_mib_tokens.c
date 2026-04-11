@@ -49,6 +49,12 @@ static BOOL sso_mib_get_avd_access_token(rdpClientContext* client_context, char*
 
 	MIBPrt* prt = mib_client_app_acquire_token_silent(client_context->mibClientWrapper->app,
 	                                                  account, scopes, nullptr, nullptr, nullptr);
+	if (!prt)
+	{
+		prt = mib_client_app_acquire_token_interactive(client_context->mibClientWrapper->app,
+		                                               scopes, MIB_PROMPT_NONE, nullptr, nullptr,
+		                                               nullptr, nullptr);
+	}
 	if (prt)
 	{
 		const char* access_token = mib_prt_get_access_token(prt);
