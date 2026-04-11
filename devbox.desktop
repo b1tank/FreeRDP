@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Dev Box
+Comment=Connect to Azure Dev Box via FreeRDP
+Exec=/usr/local/bin/devbox
+Icon=org.gnome.Connections
+Terminal=false
+Type=Application
+Categories=Network;RemoteAccess;
+Keywords=rdp;devbox;remote;

@@ -16,18 +16,22 @@ set -e
 
 SCRIPTDIR="$(cd "$(dirname "$0")" && pwd)"
 
-echo "[1/3] Installing devbox command ..."
+echo "[1/4] Installing devbox command ..."
 cp "${SCRIPTDIR}/run-devbox.sh" /usr/local/bin/devbox
 chmod +x /usr/local/bin/devbox
 
+echo "[2/4] Installing desktop shortcut ..."
+cp "${SCRIPTDIR}/devbox.desktop" /usr/share/applications/devbox.desktop
+update-desktop-database /usr/share/applications/ 2>/dev/null || true
+
 if [ -d "${SCRIPTDIR}/build-sso" ]; then
-    echo "[2/3] Installing FreeRDP binaries ..."
+    echo "[3/4] Installing FreeRDP binaries ..."
     cd "${SCRIPTDIR}/build-sso" && ninja install
 else
-    echo "[2/3] No build-sso/ found, skipping binary install"
+    echo "[3/4] No build-sso/ found, skipping binary install"
 fi
 
-echo "[3/3] Refreshing linker cache ..."
+echo "[4/4] Refreshing linker cache ..."
 ldconfig
 
 echo ""
