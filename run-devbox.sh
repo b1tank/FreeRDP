@@ -10,6 +10,7 @@
 
 SCRIPTDIR="$(cd "$(dirname "$0")" && pwd)"
 INSTALLDIR="/opt/freerdp-sso"
+RDPFILE_DEFAULT="${HOME}/FreeRDP/dbvscode.rdpw"
 
 # Parse options
 FULLSCREEN=0
@@ -22,7 +23,7 @@ for arg in "$@"; do
         *)                EXTRA_ARGS+=("$arg") ;;
     esac
 done
-RDPFILE="${RDPFILE:-${SCRIPTDIR}/dbvscode.rdpw}"
+RDPFILE="${RDPFILE:-${RDPFILE_DEFAULT}}"
 
 export LD_LIBRARY_PATH="/usr/local/lib:${INSTALLDIR}/lib:${LD_LIBRARY_PATH}"
 
