@@ -33,7 +33,6 @@ if [ "$FULLSCREEN" -eq 0 ]; then
 else
     SIZE_ARG="/f"
 fi
-fi
 
 # Pick the best available client: sdl3 > sdl2 > xfreerdp > wlfreerdp
 if [ -x "${INSTALLDIR}/bin/sdl3-freerdp" ]; then
