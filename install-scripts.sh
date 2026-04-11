@@ -20,9 +20,11 @@ echo "[1/4] Installing devbox command ..."
 cp "${SCRIPTDIR}/run-devbox.sh" /usr/local/bin/devbox
 chmod +x /usr/local/bin/devbox
 
-echo "[2/4] Installing desktop shortcut ..."
+echo "[2/4] Installing desktop shortcut and icon ..."
 cp "${SCRIPTDIR}/devbox.desktop" /usr/share/applications/devbox.desktop
+cp "${SCRIPTDIR}/resources/FreeRDP_Icon.svg" /usr/share/icons/hicolor/scalable/apps/devbox.svg
 update-desktop-database /usr/share/applications/ 2>/dev/null || true
+gtk-update-icon-cache /usr/share/icons/hicolor/ 2>/dev/null || true
 
 if [ -d "${SCRIPTDIR}/build-sso" ]; then
     echo "[3/4] Installing FreeRDP binaries ..."
