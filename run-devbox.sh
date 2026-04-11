@@ -27,7 +27,7 @@ RDPFILE="${RDPFILE:-${RDPFILE_DEFAULT}}"
 
 export LD_LIBRARY_PATH="/usr/local/lib:${INSTALLDIR}/lib:${LD_LIBRARY_PATH}"
 
-# Build size argument (default: fullscreen, toggle with Ctrl+Alt+Enter)
+# Build size argument (default: windowed, toggle fullscreen with Alt+Shift+Enter)
 if [ "$FULLSCREEN" -eq 0 ]; then
     SIZE_ARG="/size:100%"
 else
