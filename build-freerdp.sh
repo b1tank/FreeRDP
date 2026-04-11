@@ -23,7 +23,8 @@ cmake "$SRCDIR" -G Ninja \
     -DWITH_SSO_MIB=ON \
     -DWITH_WEBVIEW=OFF \
     -DCHANNEL_RDPEWA=ON \
-    -DCHANNEL_RDPEWA_CLIENT=ON
+    -DCHANNEL_RDPEWA_CLIENT=ON \
+    -DWITH_CLIENT_SDL3=ON
 
 ninja -j"$(nproc)"
 
