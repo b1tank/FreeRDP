@@ -4,9 +4,9 @@
 #
 # Usage:
 #   ./run-devbox.sh                    # maximized window (default)
-#   ./run-devbox.sh --fullscreen       # true fullscreen
+#   ./run-devbox.sh -f                 # true fullscreen
 #   ./run-devbox.sh myfile.rdpw        # custom rdp file
-#   ./run-devbox.sh --fullscreen myfile.rdpw
+#   ./run-devbox.sh -f myfile.rdpw
 
 SCRIPTDIR="$(cd "$(dirname "$0")" && pwd)"
 INSTALLDIR="/opt/freerdp-sso"
@@ -18,7 +18,7 @@ RDPFILE=""
 EXTRA_ARGS=()
 for arg in "$@"; do
     case "$arg" in
-        --fullscreen|-fs) FULLSCREEN=1 ;;
+        --fullscreen|-f) FULLSCREEN=1 ;;
         *.rdp|*.rdpw)     RDPFILE="$arg" ;;
         *)                EXTRA_ARGS+=("$arg") ;;
     esac

@@ -1,23 +1,23 @@
 #!/bin/bash
 set -e
 
-# FreeRDP build script with SSO MIB + FIDO2/WebAuthn support
-# Prerequisites:
-#   sudo apt install libfido2-dev libcbor-dev   (or build from source if too old)
-#   libsso-mib, libfido2 >= 1.13, libcbor >= 0.9
+# Build FreeRDP with SSO MIB + FIDO2/WebAuthn + SDL3
 #
-# Newer libcbor (0.11.0) and libfido2 (1.15.0) installed to /usr/local from source.
+# Prerequisites (Ubuntu 22.04):
+#   sudo apt install libfido2-dev libcbor-dev
+#   (or build libcbor >= 0.9 and libfido2 >= 1.13 from source to /usr/local)
+#
+# After building, run: sudo ./install-scripts.sh
 
 SRCDIR="$(cd "$(dirname "$0")" && pwd)"
 BUILDDIR="${SRCDIR}/build-sso"
-INSTALLDIR="/opt/freerdp-sso"
 
 mkdir -p "$BUILDDIR"
 cd "$BUILDDIR"
 
 cmake "$SRCDIR" -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
-    -DCMAKE_INSTALL_PREFIX="$INSTALLDIR" \
+    -DCMAKE_INSTALL_PREFIX=/opt/freerdp-sso \
     -DCMAKE_PREFIX_PATH=/usr/local \
     -DWITH_AAD=ON \
     -DWITH_SSO_MIB=ON \
@@ -29,5 +29,4 @@ cmake "$SRCDIR" -G Ninja \
 ninja -j"$(nproc)"
 
 echo ""
-echo "Build complete. To install:"
-echo "  cd $BUILDDIR && sudo ninja install"
+echo "Build complete. Run: sudo ./install-scripts.sh"
