@@ -49,4 +49,27 @@ echo "Using client: $CLIENT"
 echo "RDP file:     $RDPFILE"
 echo "Mode:         $([ "$FULLSCREEN" -eq 1 ] && echo fullscreen || echo "maximized ($SIZE_ARG)")"
 
-exec "$CLIENT" "$RDPFILE" /dynamic-resolution "$SIZE_ARG" "${EXTRA_ARGS[@]}"
+# Retry loop: VM may need to boot (up to 5 min)
+MAX_RETRIES=10
+RETRY_DELAY=30
+for i in $(seq 1 $MAX_RETRIES); do
+    "$CLIENT" "$RDPFILE" /dynamic-resolution "$SIZE_ARG" /auto-reconnect /auto-reconnect-max-retries:5 "${EXTRA_ARGS[@]}"
+    EXIT_CODE=$?
+
+    # 0 = clean exit, 131 = user closed window
+    if [ $EXIT_CODE -eq 0 ] || [ $EXIT_CODE -eq 131 ]; then
+        exit 0
+    fi
+
+    # Check if it was a VM booting error
+    if [ $i -lt $MAX_RETRIES ]; then
+        echo ""
+        echo "Connection failed (exit $EXIT_CODE). VM may be starting up."
+        echo "Retrying in ${RETRY_DELAY}s... (attempt $((i+1))/$MAX_RETRIES)"
+        echo "Press Ctrl+C to cancel."
+        sleep $RETRY_DELAY
+    fi
+done
+
+echo "Failed to connect after $MAX_RETRIES attempts."
+exit 1
