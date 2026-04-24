@@ -15,14 +15,10 @@ RDPFILE_DEFAULT="${HOME}/FreeRDP/dbvscode.rdpw"
 # Parse options
 FULLSCREEN=0
 RDPFILE=""
-CLIENT_OVERRIDE=""
 EXTRA_ARGS=()
 for arg in "$@"; do
     case "$arg" in
         --fullscreen|-f)  FULLSCREEN=1 ;;
-        --sdl3)           CLIENT_OVERRIDE="sdl3-freerdp" ;;
-        --sdl2)           CLIENT_OVERRIDE="sdl2-freerdp" ;;
-        --x11)            CLIENT_OVERRIDE="xfreerdp" ;;
         *.rdp|*.rdpw)     RDPFILE="$arg" ;;
         *)                EXTRA_ARGS+=("$arg") ;;
     esac
@@ -38,10 +34,8 @@ else
     SIZE_ARG="/f"
 fi
 
-# Pick client (override with --sdl3, --sdl2, --x11)
-if [ -n "$CLIENT_OVERRIDE" ]; then
-    CLIENT="${INSTALLDIR}/bin/${CLIENT_OVERRIDE}"
-elif [ -x "${INSTALLDIR}/bin/sdl3-freerdp" ]; then
+# Pick the best available client: sdl3 > sdl2 > xfreerdp > wlfreerdp
+if [ -x "${INSTALLDIR}/bin/sdl3-freerdp" ]; then
     CLIENT="${INSTALLDIR}/bin/sdl3-freerdp"
 elif [ -x "${INSTALLDIR}/bin/sdl2-freerdp" ]; then
     CLIENT="${INSTALLDIR}/bin/sdl2-freerdp"
